@@ -1,0 +1,158 @@
+/* --- PREMIUM RECORDING STUDIO INTERFACE --- */
+:root {
+  --studio-oak: #150e0a;
+  --vintage-gold: #c5a27d;
+  --hardware-font: 'Courier New', Courier, monospace;
+}
+
+body {
+  margin: 0;
+  background-color: var(--studio-oak);
+  overflow-x: hidden;
+  font-family: var(--hardware-font);
+  color: #fff;
+}
+
+.app-container {
+  display: flex;
+  min-height: 100vh;
+  position: relative;
+  background: linear-gradient(90deg, rgba(10,7,4,0.96) 0%, rgba(24,16,10,0.92) 50%, rgba(10,7,4,0.96) 100%),
+              repeating-linear-gradient(90deg, #1d120a 0px, #1d120a 45px, #140c07 46px, #140c07 90px);
+}
+
+/* --- BACKGROUND COMPONENT SCENERY --- */
+.studio-room-gear-layer {
+  position: absolute;
+  top: 0; left: 250px; right: 0; bottom: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+.studio-gear-guitar { position: absolute; left: 30px; bottom: 0; width: 230px; opacity: 0.1; }
+.studio-gear-piano { position: absolute; right: -40px; top: 30px; width: 280px; opacity: 0.14; }
+
+/* --- OUTBOARD STORAGE SIDEBAR --- */
+.sidebar {
+  width: 250px;
+  background: linear-gradient(180deg, #120b07 0%, #050302 100%);
+  border-right: 4px solid #040201;
+  padding: 30px 15px;
+  display: flex;
+  flex-direction: column;
+  z-index: 10;
+  box-shadow: 15px 0 40px rgba(0,0,0,0.9);
+}
+.sidebar h2 { color: var(--vintage-gold); font-size: 1.1rem; margin-bottom: 15px; border-bottom: 2px solid #23160e; padding-bottom: 8px; }
+.sidebar-rack-mount { display: flex; align-items: center; gap: 10px; background: #1a0f09; border: 1px solid #301b0f; padding: 8px; border-radius: 4px; margin-bottom: 20px; }
+.sidebar-rack-mount img { width: 30px; height: auto; }
+.sidebar-rack-mount span { font-size: 0.68rem; font-weight: bold; color: #8e745d; }
+
+.history-item-wrapper { display: flex; align-items: center; position: relative; background: linear-gradient(180deg, #d3c2b2 0%, #b09983 100%); border-radius: 4px; margin-bottom: 10px; border: 1px solid #3d2d1f; }
+.history-item-wrapper .history-item { flex: 1; background: transparent; border: none; padding: 12px 10px; text-align: left; cursor: pointer; color: #170f09; font-weight: 700; font-size: 0.8rem; }
+.delete-item-btn { position: absolute; right: 10px; background: transparent; border: none; color: #5c0d12; font-weight: bold; cursor: pointer; }
+
+/* --- CENTER DASHBOARD CONTROL DECK --- */
+.main-content {
+  flex: 1;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 5;
+}
+.desk-header-deck { display: flex; width: 100%; max-width: 960px; justify-content: space-between; align-items: center; margin-bottom: 25px; }
+.desk-header-deck h1 { color: #fff; text-shadow: 2px 2px 4px #000; margin: 0; font-size: 2.2rem; }
+.desk-upload-bay { background: rgba(10, 10, 10, 0.9); padding: 10px 20px; border-radius: 30px; border: 1px solid #222; }
+
+.desk-master-bay {
+  width: 100%;
+  max-width: 960px;
+  background: linear-gradient(180deg, #3d2514 0%, #20130a 100%);
+  padding: 12px;
+  border-radius: 6px;
+  border: 2px solid #0f0a05;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.7);
+  display: flex;
+  justify-content: center;
+  margin-bottom: 35px;
+}
+.desk-master-switch { display: flex; align-items: center; gap: 12px; background: linear-gradient(180deg, #252628 0%, #111213 100%); border: 2px solid #0a0b0c; color: #fff; padding: 10px 35px; font-weight: bold; border-radius: 4px; cursor: pointer; }
+.switch-status-lamp { width: 8px; height: 8px; border-radius: 50%; background: #2a0b0c; }
+.desk-master-switch.engaged .switch-status-lamp { background: #00ff66; box-shadow: 0 0 8px #00ff66; }
+
+/* --- CONSOLE MATRIX RACK SURFACE --- */
+.mixing-board-chassis {
+  width: 100%;
+  max-width: 980px;
+  display: flex;
+  flex-direction: column;
+  gap: 45px;
+}
+
+.chassis-split-row {
+  display: flex;
+  width: 100%;
+  gap: 30px;
+}
+
+/* Clear, transparent channels */
+.studio-console-strip {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  position: relative;
+}
+
+.chassis-split-row .studio-console-strip { width: 50%; }
+.mixing-board-chassis > .studio-console-strip { width: 100%; }
+
+.strip-label-zone { display: flex; flex-direction: column; gap: 5px; width: 110px; }
+.strip-title { font-size: 1rem; font-weight: bold; text-transform: uppercase; text-shadow: 1px 1px 2px #000; }
+.strip-hardware-toggles { display: flex; gap: 4px; }
+.strip-btn { font-family: var(--hardware-font); font-size: 0.6rem; padding: 3px 6px; border-radius: 2px; border: 1px solid #000; background: #222325; color: #777; cursor: pointer; }
+.strip-btn.on.mute { background: #d93829; color: #fff; box-shadow: 0 0 6px #d93829; }
+.strip-btn.on.solo { background: #dba000; color: #000; box-shadow: 0 0 6px #dba000; }
+
+/* Waveform chassis well settings */
+.strip-waveform-housing {
+  flex: 1;
+  height: 65px;
+  background: rgba(4, 4, 5, 0.9);
+  border: 2px solid #141517;
+  border-radius: 4px;
+  position: relative;
+  box-shadow: inset 0 4px 10px rgba(0,0,0,0.95), 0 0 15px var(--accent-glow);
+}
+.strip-canvas { width: 100%; height: 100%; display: block; }
+
+/* --- SPACED INSTRUMENT CONTAINER --- */
+.strip-instrument-chassis {
+  width: 140px; /* Gives a fixed block for instrument images so they don't overlap sliders */
+  height: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.strip-floating-instrument {
+  position: absolute;
+  max-height: 100px;
+  width: auto;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(4px 6px 10px rgba(0,0,0,0.8));
+  z-index: 20;
+}
+
+/* Alignment fixes for individual tracks */
+.vocals .strip-floating-instrument { max-height: 120px; top: -25px; }
+.drums .strip-floating-instrument { max-height: 95px; top: -10px; }
+.bass .strip-floating-instrument { width: 170px; max-height: 55px; }
+.otherinstruments .strip-floating-instrument { width: 140px; max-height: 55px; }
+
+/* Faders Far Right */
+.strip-fader-well { width: 100px; display: flex; align-items: center; }
+.strip-slider-fader { -webkit-appearance: none; width: 100%; height: 4px; background: #000; }
+.strip-slider-fader::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 22px; background: linear-gradient(90deg, #8c8c8c, #fff, #6c6c6c); border: 1px solid #000; border-radius: 2px; cursor: pointer; }
